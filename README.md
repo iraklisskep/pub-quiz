@@ -1,17 +1,18 @@
-# Pub Quiz
+# Christmas Pub Quiz
 
 A big-screen pub quiz: 35 questions in 4 rounds, run by a quizmaster while teams write answers on paper.
 All of a round's questions are shown first, then its answers one by one.
 
 - **Right / left arrow** (or a presentation clicker): next / back. On an answer slide, the first press reveals the answer.
-- **Space**: play the song clip, reveal the answer, or go to the next slide
+- **Space**: play the song clip on a song question; otherwise the same as the right arrow
 - **P**: play the song clip again
 - **T**: start or stop the timer
 - **M**: Christmas music on or off
 - **F**: full screen
 
 The music and song clips are streamed, so the quiz needs an internet connection.
-To change the questions, edit `questions.js`.
+To change the questions, edit `questions.js`. Also raise the number in `questions.js?v=` in `index.html`,
+so browsers do not keep showing the old questions.
 
 ## Credits
 

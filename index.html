@@ -4,33 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Pub Quiz</title>
+<title>Christmas Pub Quiz</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23f0b429'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='%23102c26'>?</text></svg>">
 <style>
-  :root { --green: #102c26; --panel: #1a3e36; --cream: #fbf3df; --muted: #b5c9bf; --gold: #f0b429; --red: #ff8a73; }
+  :root { --green: #0c2b22; --panel: #1d4a3c; --cream: #fbf3df; --muted: #b5c9bf; --gold: #f0b429; --red: #ff8a73; --santa: #b3122a; --snow: #eef5f3; }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; }
-  body { background: var(--green); color: var(--cream); font-family: Rockwell, "Roboto Slab", "Rockwell Nova", Georgia, serif; display: flex; flex-direction: column; min-height: 100dvh; }
+  body { background: linear-gradient(#081d1c, var(--green) 55%, #174636) fixed; color: var(--cream); font-family: Rockwell, "Roboto Slab", "Rockwell Nova", Georgia, serif; display: flex; flex-direction: column; min-height: 100dvh; }
   header, footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: clamp(.8rem, 2vw, 1.8rem) clamp(1rem, 4vw, 4rem); }
-  header { font-size: clamp(1rem, 1.8vw, 1.9rem); color: var(--muted); min-height: 5.5rem; }
+  header { padding-top: 52px; font-size: clamp(1rem, 1.8vw, 1.9rem); color: var(--muted); min-height: 5.5rem; }
   #timer { font-size: clamp(1.6rem, 3.4vw, 3.6rem); font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
   #timer.low { color: var(--red); }
   main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(1rem, 4vw, 4rem); max-width: 1700px; width: 100%; margin: 0 auto; }
   h1 { font-weight: 700; line-height: 1.15; text-wrap: balance; font-size: clamp(1.8rem, 4.6vw, 5rem); overflow-wrap: break-word; }
-  .cover h1 { font-size: clamp(3rem, 10vw, 11rem); line-height: 1; }
+  .cover h1 { font-size: clamp(3rem, 9vw, 10rem); line-height: 1; }
   .sub { margin-top: 1.2rem; color: var(--muted); font-size: clamp(1.1rem, 2.2vw, 2.4rem); line-height: 1.4; }
   /* The answer keeps its space while hidden, so the question never jumps. */
   #answer { margin-top: clamp(1.2rem, 4vh, 3rem); padding-top: clamp(1rem, 3vh, 2rem); border-top: 3px solid var(--panel); visibility: hidden; }
   #answer.shown { visibility: visible; border-color: var(--gold); }
   #answer strong { display: block; color: var(--gold); font-size: clamp(1.8rem, 4.8vw, 5.2rem); line-height: 1.1; }
   #answer p { margin-top: .8rem; color: var(--cream); font-size: clamp(1rem, 1.9vw, 2.1rem); min-height: 1.4em; }
-  footer { flex-wrap: wrap; }
+  header, main, footer { position: relative; z-index: 1; }
+  main { z-index: 2; }
+  /* The controls sit on a snowdrift, with a row of pine trees behind it. */
+  footer { flex-wrap: wrap; background: var(--snow); padding-top: .4rem; }
+  footer::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(70px, 13vh, 150px); pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='150' viewBox='0 0 800 150'%3E%3Cg fill='%231b5140'%3E%3Cpath d='M90 18L112 65H102L122 100H108L130 135H50L72 100H58L78 65H68zM150 60L164 90H158L170 112H161L176 135H124L139 112H130L142 90H136zM270 40L288 78H280L296 106H285L302 135H238L255 106H244L260 78H252zM400 12L423 61H413L433 98H419L442 135H358L381 98H367L387 61H377zM455 66L468 94H462L474 114H466L478 135H432L444 114H436L448 94H442zM590 34L609 74H600L617 105H605L624 135H556L575 105H563L580 74H571zM650 72L662 97H656L667 116H660L671 135H629L640 116H633L644 97H638zM740 50L756 84H749L763 110H753L769 135H711L727 110H717L731 84H724z'/%3E%3C/g%3E%3Cpath fill='%23eef5f3' d='M0 120Q100 98 200 120T400 120T600 120T800 120V150H0z'/%3E%3C/svg%3E") repeat-x bottom / auto 100%; clip-path: inset(4px 0 0); }
+  footer :focus-visible { outline-color: var(--santa); }
+  #snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  #lights { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 44px; pointer-events: none; }
+  #lights i { position: absolute; inset: 0; background: repeat-x 0 0 / 320px 44px; }
+  #lights .wire { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='44'%3E%3Cpath d='M0 4Q80 38 160 4' fill='none' stroke='%232f6b57' stroke-width='3'/%3E%3Cpath d='M160 4Q240 38 320 4' fill='none' stroke='%232f6b57' stroke-width='3'/%3E%3C/svg%3E"); }
+  #lights .a { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='44'%3E%3Cellipse cx='40' cy='23' rx='7' ry='10' fill='%23ff4d5e'/%3E%3Cellipse cx='120' cy='23' rx='7' ry='10' fill='%2352d273'/%3E%3Cellipse cx='240' cy='27' rx='7' ry='10' fill='%23ff4d5e'/%3E%3C/svg%3E"); animation: twinkle 2.4s ease-in-out infinite alternate; }
+  #lights .b { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='44'%3E%3Cellipse cx='80' cy='27' rx='7' ry='10' fill='%23f0b429'/%3E%3Cellipse cx='200' cy='23' rx='7' ry='10' fill='%235db7ff'/%3E%3Cellipse cx='280' cy='23' rx='7' ry='10' fill='%23f0b429'/%3E%3C/svg%3E"); animation: twinkle 2.4s ease-in-out -2.4s infinite alternate; }
+  @keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { #lights i { animation: none; } }
   .group { display: flex; flex-wrap: wrap; gap: .7rem; }
   button, select { font: inherit; font-size: clamp(1rem, 1.3vw, 1.35rem); color: var(--cream); background: var(--panel); border: 0; border-radius: 8px; padding: .75em 1.1em; min-height: 44px; cursor: pointer; }
   button:hover:not(:disabled), select:hover { background: #27584d; }
   button:disabled { opacity: .4; cursor: default; }
-  button.main { background: var(--gold); color: var(--green); font-weight: 700; }
-  button.main:hover:not(:disabled) { background: #ffcb57; }
+  button.main { background: var(--santa); color: #fff; font-weight: 700; }
+  button.main:hover:not(:disabled) { background: #d01c38; }
   #answer a { display: inline-block; margin-top: .6rem; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.6rem); }
   #player { margin-top: clamp(1.2rem, 4vh, 3rem); }
   #play { font-size: clamp(1.3rem, 2.4vw, 2.6rem); }
@@ -44,6 +58,8 @@
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="lights" aria-hidden="true"><i class="wire"></i><i class="a"></i><i class="b"></i></div>
 <header><span id="where"></span><span id="timer" role="timer" hidden></span></header>
 <main id="stage">
   <h1 id="title"></h1>
@@ -58,7 +74,6 @@
 <footer>
   <div class="group">
     <button id="prev" title="Left arrow">Back</button>
-    <button id="reveal" class="main" title="Space">Reveal answer</button>
     <button id="next" title="Right arrow">Next</button>
   </div>
   <div class="group">
@@ -70,7 +85,7 @@
     <button id="full" title="F">Full screen</button>
   </div>
 </footer>
-<script src="questions.js"></script>
+<script src="questions.js?v=8"></script>
 <script>
 const $ = id => document.getElementById(id);
 const total = ROUNDS.reduce((n, r) => n + r.questions.length, 0);
@@ -171,18 +186,16 @@ function render() {
   $("stage").className = s.type === "cover" || s.type === "end" ? "cover" : "";
   $("answer").hidden = !isA;
   $("player").hidden = !(hasQ && s.clip);
-  $("reveal").hidden = !isA;
   $("timerBtn").hidden = $("secs").hidden = !isQ;
   $("sub").hidden = hasQ;
   $("prev").disabled = at === 0;
   $("next").disabled = at === slides.length - 1;
   $("next").textContent = at === 0 ? "Start quiz" : "Next";
-  $("next").classList.toggle("main", !(isA && !shown) && !(isQ && s.clip));
-  $("reveal").classList.toggle("main", !shown);
+  $("next").classList.toggle("main", !(isQ && s.clip));
   $("where").textContent = hasQ ? `${s.round.name} \u2013 ${isA ? "Answer" : "Question"} ${s.number} of ${total}` : "";
   $("jump").value = s.round ? slides.findIndex(x => x.r === s.r && x.type === (isA || s.type === "answers" ? "answers" : "round")) : "";
 
-  if (s.type === "cover") { $("title").textContent = "Pub Quiz"; $("sub").textContent = `${total} questions in ${ROUNDS.length} rounds. Grab a pen, pick a team name, put your phones away.`; }
+  if (s.type === "cover") { $("title").textContent = "Christmas Pub Quiz"; $("sub").textContent = `${total} questions in ${ROUNDS.length} rounds. Grab a pen, pick a team name, put your phones away.`; }
   if (s.type === "round") { $("title").textContent = s.round.name; $("sub").textContent = `Round ${s.r + 1}. ` + (s.round.intro || `${s.round.questions.length} questions, with the answers at the end of the round.`); }
   if (s.type === "answers") { $("title").textContent = "Pens down!"; $("sub").textContent = `Swap sheets with another team. Here come the answers to round ${s.r + 1}.`; }
   if (s.type === "end") { $("title").textContent = "That's it!"; $("sub").textContent = "Add up your scores and crown the winners. Merry Christmas! Music: Kevin MacLeod (incompetech.com), CC BY 3.0."; }
@@ -193,7 +206,6 @@ function render() {
     $("note").textContent = s.item.note || "";
     $("link").hidden = !s.item.link;
     if (s.item.link) $("link").href = s.item.link;
-    $("reveal").textContent = shown ? "Hide answer" : "Reveal answer";
   }
 }
 
@@ -209,9 +221,8 @@ function go(i, reveal = false) {
   render();
   updateMusic();
 }
-const toggleAnswer = () => { if (slides[at].type === "answer") { shown = !shown; render(); updateMusic(); } };
 // On an answer slide, the first press reveals the answer and the second moves on.
-const forward = () => slides[at].type === "answer" && !shown ? toggleAnswer() : go(at + 1);
+const forward = () => slides[at].type === "answer" && !shown ? go(at, true) : go(at + 1);
 const back = () => go(at - 1, true);
 const space = () => slides[at].type === "question" && slides[at].clip ? playClip() : forward();
 const toggleTimer = () => { if (slides[at].type === "question") tick ? stopTimer() : startTimer(); };
@@ -219,7 +230,6 @@ const toggleFull = () => document.fullscreenElement ? document.exitFullscreen() 
 
 $("prev").onclick = back;
 $("next").onclick = forward;
-$("reveal").onclick = toggleAnswer;
 $("play").onclick = playClip;
 $("timerBtn").onclick = toggleTimer;
 $("musicBtn").onclick = toggleMusic;
@@ -235,6 +245,34 @@ addEventListener("keydown", e => {
   const act = { ArrowRight: forward, PageDown: forward, ArrowLeft: back, PageUp: back, " ": space, p: playClip, t: toggleTimer, m: toggleMusic, f: toggleFull }[e.key.length === 1 ? e.key.toLowerCase() : e.key];
   if (act) { e.preventDefault(); act(); }
 });
+
+/* ---- Falling snow, drawn behind the text ---- */
+const sky = $("snow"), pen = sky.getContext("2d");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const flakes = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random(), size: 1 + Math.random() * 3.2, sway: Math.random() * 6.28 }));
+let lastFrame = 0;
+function drawSnow(now) {
+  const dt = Math.min((now - lastFrame) / 1000, 0.1); // seconds; capped after a pause
+  lastFrame = now;
+  pen.clearRect(0, 0, sky.width, sky.height);
+  pen.fillStyle = "#fff";
+  const scale = sky.height / 900;
+  for (const f of flakes) {
+    f.y += dt * (0.025 + f.size * 0.018); // bigger flakes look closer, so they fall faster
+    f.sway += dt * 0.8;
+    if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+    pen.globalAlpha = 0.25 + f.size * 0.13;
+    pen.beginPath();
+    pen.arc(f.x * sky.width + Math.sin(f.sway) * 14 * scale, f.y * sky.height, f.size * scale, 0, 6.29);
+    pen.fill();
+  }
+  if (!still.matches) requestAnimationFrame(drawSnow);
+}
+function sizeSnow() { sky.width = innerWidth; sky.height = innerHeight; if (still.matches) drawSnow(lastFrame); }
+addEventListener("resize", sizeSnow);
+still.onchange = () => { if (!still.matches) requestAnimationFrame(drawSnow); };
+sizeSnow();
+if (!still.matches) requestAnimationFrame(drawSnow);
 
 go(parseInt(location.hash.slice(1), 10) || 0);
 </script>

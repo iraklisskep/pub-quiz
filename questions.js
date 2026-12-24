@@ -5,7 +5,7 @@ const ROUNDS = [
   {
     name: "The Year 2026",
     questions: [
-      { q: "Which country is expected to be the most visited in the world in 2026?", a: "France", note: "It had 102 million visitors in 2025. Spain is close behind, with 90 million by the end of October 2026." },
+      { q: "Which is the top destination of 2026?", a: "France", note: "Based on forecasts: official 2026 totals aren't out yet. It had 102 million visitors in 2025." },
       { q: "Who topped Forbes' 2026 list of the world's highest-paid athletes?", a: "Cristiano Ronaldo", note: "About $300 million in twelve months." },
       { q: "What is the biggest box office hit of 2026 worldwide (so far)?", a: "Spider-Man: Brand New Day", note: "About $2.54 billion." },
       { q: "Which cocktail did the Dutch google most in the summer of 2026?", a: "Aperol Spritz", note: "Top of the NL Cocktailmonitor in June, July and August." },
@@ -29,7 +29,7 @@ const ROUNDS = [
       { q: "Which country has played in the most men's World Cup finals without ever winning one?", a: "The Netherlands", note: "Beaten in 1974, 1978 and 2010." },
       { q: "Which animal, not a monkey or ape, has fingerprints almost identical to a human's?", a: "The koala", note: "They are hard to tell apart even under a microscope." },
       { q: "Which gas is used in cans of whipped cream?", a: "Laughing gas", note: "Nitrous oxide, the same gas dentists use to relax you." },
-      { q: "Before the 1946 classic It's a Wonderful Life, what was used as fake movie snow?", a: "Cornflakes painted white", note: "They crunched so loudly that actors had to re-record their lines. Also accept cotton or asbestos (yes, really)." }
+      { q: "What was used as fake movie snow back in the 1940s? Bonus points if you can name two or three!", a: "Cornflakes, asbestos, foam", note: "White-painted cornflakes and fire-extinguisher foam! 1 point each, up to 3. Also accept soap flakes and gypsum." }
     ]
   },
   {
@@ -48,24 +48,24 @@ const ROUNDS = [
     ]
   },
   {
-    name: "Name That Tune",
-    intro: "5 songs, 10 seconds each. 1 point for the title and 1 for the artist. Hint: none of these titles is ever sung in the song.",
+    name: "Name That Christmas Tune",
+    intro: "5 Christmas pop songs, 10 seconds each. 1 point for the title and 1 for the artist.",
     questions: [
-      { q: "Name the song and the artist.", a: "Bohemian Rhapsody \u2013 Queen", note: "",
-        clip: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/83/09/4b8309c3-e3b2-10bd-ea80-ec017d832503/mzaf_9752264660400108875.plus.aac.p.m4a",
-        link: "https://music.apple.com/us/album/bohemian-rhapsody/6781024026?i=6781024437" },
-      { q: "Name the song and the artist.", a: "Smells Like Teen Spirit \u2013 Nirvana", note: "",
-        clip: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/65/49/4e/65494e02-b6d3-26d8-6b0c-9bd98dcf4d5d/mzaf_7665413316386155700.plus.aac.p.m4a",
-        link: "https://music.apple.com/us/album/smells-like-teen-spirit/1440783617?i=1440783625" },
-      { q: "Name the song and the artist.", a: "Viva la Vida \u2013 Coldplay", note: "",
-        clip: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a3/30/8e/a3308eed-d8b7-e0b3-f09d-5e1b0f4d660a/mzaf_8517946447501075134.plus.aac.p.m4a",
-        link: "https://music.apple.com/us/album/viva-la-vida/1122773394?i=1122773680" },
-      { q: "Name the song and the artist.", a: "Song 2 \u2013 Blur", note: "",
-        clip: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/db/3d/b3db3dd7-65ba-8a26-63fb-86dbfd87303e/mzaf_3062922712097077162.plus.aac.p.m4a",
-        link: "https://music.apple.com/us/album/song-2/867694889?i=867694916" },
-      { q: "Name the song and the artist.", a: "Baba O'Riley \u2013 The Who", note: "Often mistaken for \u201cTeenage Wasteland\u201d.",
-        clip: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/35/1d/4a351dda-bd63-b7be-bcfd-b5a63b033e05/mzaf_9841159092656846881.plus.aac.p.m4a",
-        link: "https://music.apple.com/us/album/baba-oriley/1440850317?i=1440850320" }
+      { q: "Name the song and the artist.", a: "Underneath the Tree \u2013 Kelly Clarkson",
+        clip: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/22/f2/db22f256-aa1b-9d19-dbb5-f1f0d77fe0a0/mzaf_2336585480409775230.plus.aac.p.m4a",
+        link: "https://music.apple.com/us/album/underneath-the-tree/720861443?i=720861445" },
+      { q: "Name the song and the artist.", a: "Santa Tell Me \u2013 Ariana Grande",
+        clip: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6b/d2/1d/6bd21d64-998e-592a-2b7e-f1a42674ce80/mzaf_1649361025127586646.plus.aac.p.m4a",
+        link: "https://music.apple.com/us/album/santa-tell-me/1444319981?i=1444319982" },
+      { q: "Name the song and the artist.", a: "Snowman \u2013 Sia",
+        clip: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2e/4c/43/2e4c43fb-efc6-4ea4-ffd2-141511e9a69e/mzaf_11409859438872626218.plus.aac.p.m4a",
+        link: "https://music.apple.com/us/album/snowman/1440098012?i=1440098017" },
+      { q: "Name the song and the artist.", a: "Step Into Christmas \u2013 Elton John",
+        clip: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/66/70/2c66703f-fd19-7759-29f2-8be3cdb1f6ac/mzaf_12191555021627897085.plus.aac.p.m4a",
+        link: "https://music.apple.com/us/album/step-into-christmas/1440912739?i=1440912990" },
+      { q: "Name the song and the artist.", a: "Christmas Lights \u2013 Coldplay",
+        clip: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f9/b0/e0/f9b0e068-29c8-ef10-7e57-6c2a9656f33d/mzaf_11668376369653060732.plus.aac.p.m4a",
+        link: "https://music.apple.com/us/album/christmas-lights/693525980?i=693526009" }
     ]
   }
 ];

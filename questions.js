@@ -5,7 +5,7 @@ const ROUNDS = [
   {
     name: "The Year 2026",
     questions: [
-      { q: "Which country was the most visited in the world in 2025, the latest full year on record?", a: "France", note: "102 million visitors, ahead of Spain on 96.8 million." },
+      { q: "Which country is expected to be the most visited in the world in 2026?", a: "France", note: "It had 102 million visitors in 2025. Spain is close behind, with 90 million by the end of October 2026." },
       { q: "Who topped Forbes' 2026 list of the world's highest-paid athletes?", a: "Cristiano Ronaldo", note: "About $300 million in twelve months." },
       { q: "What is the biggest box office hit of 2026 worldwide (so far)?", a: "Spider-Man: Brand New Day", note: "About $2.54 billion." },
       { q: "Which cocktail did the Dutch google most in the summer of 2026?", a: "Aperol Spritz", note: "Top of the NL Cocktailmonitor in June, July and August." },
@@ -29,7 +29,7 @@ const ROUNDS = [
       { q: "Which country has played in the most men's World Cup finals without ever winning one?", a: "The Netherlands", note: "Beaten in 1974, 1978 and 2010." },
       { q: "Which animal, not a monkey or ape, has fingerprints almost identical to a human's?", a: "The koala", note: "They are hard to tell apart even under a microscope." },
       { q: "Which gas is used in cans of whipped cream?", a: "Laughing gas", note: "Nitrous oxide, the same gas dentists use to relax you." },
-      { q: "Before the 1946 classic It's a Wonderful Life, fake movie snow was often a breakfast cereal painted white. Which cereal?", a: "Cornflakes", note: "It crunched so loudly that actors had to re-record their lines, so the film invented a quieter snow." }
+      { q: "Before the 1946 classic It's a Wonderful Life, what was used as fake movie snow?", a: "Cornflakes painted white", note: "They crunched so loudly that actors had to re-record their lines. Also accept cotton or asbestos (yes, really)." }
     ]
   },
   {

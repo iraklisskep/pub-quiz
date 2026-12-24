@@ -8,11 +8,9 @@ const ROUNDS = [
       { q: "Who topped Forbes' 2026 list of the world's highest-paid athletes?", a: "Cristiano Ronaldo", note: "About $300 million in twelve months." },
       { q: "What was the biggest box office hit of 2026 worldwide?", a: "Spider-Man: Brand New Day", note: "About $2.54 billion." },
       { q: "Which cocktail did the Dutch google most in the summer of 2026?", a: "Aperol Spritz", note: "Top of the NL Cocktailmonitor in June, July and August." },
-      { q: "Which video game took $3.79 billion on its first day on sale in November 2026?", a: "Grand Theft Auto VI", note: "More than Avengers: Endgame earned in its entire cinema run." },
       { q: "Which country adopted the euro in 2026 and won Eurovision for the first time?", a: "Bulgaria", note: "DARA won with \u201cBangaranga\u201d." },
       { q: "What was Oxford's Word of the Year 2026?", a: "Slopaganda", note: "Low-quality propaganda made with AI." },
       { q: "In 2026, Artemis II took humans farther from Earth than ever before. Which mission held the old record?", a: "Apollo 13", note: "It had stood since 1970." },
-      { q: "Pantone's Colour of the Year 2026 is called Cloud Dancer. What colour is it?", a: "White", note: "The first time Pantone has ever picked a white." },
       { q: "Which sport made its Winter Olympics debut at Milano Cortina 2026?", a: "Ski mountaineering" },
       { q: "Which song was Spotify's most-streamed of 2026 worldwide?", a: "\u201cEnd of Beginning\u201d by Djo", note: "Djo is Joe Keery, who plays Steve in Stranger Things." },
       { q: "Which famous building finally reached its full height in February 2026, 144 years after work began?", a: "The Sagrada Fam\u00edlia", note: "At 172.5 metres, it is the tallest church in the world." }
@@ -32,6 +30,8 @@ const ROUNDS = [
     questions: [
       { q: "On which planet does one full rotation take longer than a year?", a: "Venus", note: "243 Earth days to rotate, about 225 to orbit the Sun." },
       { q: "Which animal produces cube-shaped poo?", a: "The wombat" },
+      { q: "Which animal, not a monkey or ape, has fingerprints almost identical to a human's?", a: "The koala", note: "They are hard to tell apart even under a microscope." },
+      { q: "Which part of the human body has no blood vessels and gets its oxygen mostly from the air?", a: "The cornea", note: "The clear front of the eye. Accept \u201cthe eye\u201d if you are feeling kind." },
       { q: "Which gas puts the whip in canned whipped cream, and is also used by dentists?", a: "Laughing gas", note: "Also known as nitrous oxide." }
     ]
   },

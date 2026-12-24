@@ -6,7 +6,7 @@ All of a round's questions are shown first, then its answers one by one.
 - **Right / left arrow** (or a presentation clicker): next / back. On an answer slide, the first press reveals the answer.
 - **Space**: play the song clip on a song question; otherwise the same as the right arrow
 - **P**: play the song clip again
-- **T**: start or stop the timer
+- **T**: stop or restart the timer. It starts by itself on every question; choose the time on the start screen (60 seconds by default).
 - **M**: Christmas music on or off
 - **F**: full screen
 

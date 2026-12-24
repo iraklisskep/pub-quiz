@@ -15,6 +15,8 @@
   header { padding-top: 52px; font-size: clamp(1rem, 1.8vw, 1.9rem); color: var(--muted); min-height: 5.5rem; }
   #timer { font-size: clamp(1.6rem, 3.4vw, 3.6rem); font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
   #timer.low { color: var(--red); }
+  #setup { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 2rem; font-size: clamp(1rem, 1.6vw, 1.8rem); }
+  #setup[hidden] { display: none; }
   main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(1rem, 4vw, 4rem); max-width: 1700px; width: 100%; margin: 0 auto; }
   h1 { font-weight: 700; line-height: 1.15; text-wrap: balance; font-size: clamp(1.8rem, 4.6vw, 5rem); overflow-wrap: break-word; }
   .cover h1 { font-size: clamp(3rem, 9vw, 10rem); line-height: 1; }
@@ -64,6 +66,7 @@
 <main id="stage">
   <h1 id="title"></h1>
   <p class="sub" id="sub"></p>
+  <label id="setup">Time per question <select id="secs"><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60" selected>60 seconds</option><option value="90">90 seconds</option><option value="120">120 seconds</option></select></label>
   <div id="player" hidden>
     <button id="play" class="main" title="P">Play 10 seconds</button>
     <div id="track"><div id="fill"></div></div>
@@ -78,14 +81,13 @@
   </div>
   <div class="group">
     <button id="timerBtn" title="T">Start timer</button>
-    <select id="secs" aria-label="Timer length"><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select>
     <select id="jump" aria-label="Jump to a round"><option value="" disabled>Jump to a round</option></select>
     <button id="musicBtn" title="M">Music: on</button>
     <input id="volume" type="range" min="0" max="100" value="25" aria-label="Music volume">
     <button id="full" title="F">Full screen</button>
   </div>
 </footer>
-<script src="questions.js?v=8"></script>
+<script src="questions.js?v=9"></script>
 <script>
 const $ = id => document.getElementById(id);
 const total = ROUNDS.reduce((n, r) => n + r.questions.length, 0);
@@ -113,7 +115,7 @@ function stopTimer() {
   clearInterval(tick);
   tick = null;
   $("timer").hidden = true;
-  $("timerBtn").textContent = "Start timer";
+  $("timerBtn").textContent = "Restart timer";
 }
 
 function startTimer() {
@@ -122,7 +124,7 @@ function startTimer() {
     const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
     $("timer").textContent = left ? left : "Time's up!";
     $("timer").classList.toggle("low", left <= 5);
-    if (!left) { clearInterval(tick); tick = null; $("timerBtn").textContent = "Start timer"; }
+    if (!left) { clearInterval(tick); tick = null; $("timerBtn").textContent = "Restart timer"; }
   };
   $("timer").hidden = false;
   $("timerBtn").textContent = "Stop timer";
@@ -186,7 +188,8 @@ function render() {
   $("stage").className = s.type === "cover" || s.type === "end" ? "cover" : "";
   $("answer").hidden = !isA;
   $("player").hidden = !(hasQ && s.clip);
-  $("timerBtn").hidden = $("secs").hidden = !isQ;
+  $("timerBtn").hidden = !isQ;
+  $("setup").hidden = s.type !== "cover";
   $("sub").hidden = hasQ;
   $("prev").disabled = at === 0;
   $("next").disabled = at === slides.length - 1;
@@ -219,6 +222,7 @@ function go(i, reveal = false) {
   for (const s of [slides[at], slides[at + 1]]) if (s && s.clip && !s.clip.src) { s.clip.preload = "auto"; s.clip.src = s.item.clip; }
   history.replaceState(null, "", "#" + at); // a refresh returns to the same slide
   render();
+  if (slides[at].type === "question") startTimer();
   updateMusic();
 }
 // On an answer slide, the first press reveals the answer and the second moves on.
@@ -238,7 +242,9 @@ $("volume").onchange = e => e.target.blur();
 $("full").onclick = toggleFull;
 $("full").hidden = !document.fullscreenEnabled;
 $("jump").onchange = e => { go(+e.target.value); e.target.blur(); };
-$("secs").onchange = e => e.target.blur();
+// The time per question is chosen once on the start screen and remembered.
+try { const saved = localStorage.getItem("quizSeconds"); if ([...$("secs").options].some(o => o.value === saved)) $("secs").value = saved; } catch {}
+$("secs").onchange = e => { try { localStorage.setItem("quizSeconds", e.target.value); } catch {} e.target.blur(); };
 
 addEventListener("keydown", e => {
   if (["SELECT", "INPUT"].includes(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;

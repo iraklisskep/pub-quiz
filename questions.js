@@ -8,10 +8,10 @@ const ROUNDS = [
       { q: "Which is the top destination of 2026?", a: "France", note: "Based on forecasts: official 2026 totals aren't out yet. It had 102 million visitors in 2025." },
       { q: "Who topped Forbes' 2026 list of the world's highest-paid athletes?", a: "Cristiano Ronaldo", note: "About $300 million in twelve months." },
       { q: "What is the biggest box office hit of 2026 worldwide (so far)?", a: "Spider-Man: Brand New Day", note: "About $2.54 billion." },
-      { q: "Which cocktail did the Dutch google most in the summer of 2026?", a: "Aperol Spritz", note: "Top of the NL Cocktailmonitor in June, July and August." },
+      { q: "All year round, which cocktail do the Dutch search for online the most?", a: "Pornstar Martini", note: "About 43,000 searches a month (2025 figures). Aperol Spritz came second with 36,000." },
       { q: "Which country adopted the euro in 2026 and won Eurovision for the first time?", a: "Bulgaria", note: "DARA won with \u201cBangaranga\u201d." },
       { q: "What was Oxford's Word of the Year 2026?", a: "Slopaganda", note: "Low-quality propaganda made with AI." },
-      { q: "In 2026, Artemis II took humans farther from Earth than ever before. Which mission held the old record?", a: "Apollo 13", note: "It had stood since 1970." },
+      { q: "In November 2026, which spacecraft became the first to get a full light-day away from Earth?", a: "Voyager 1", note: "It launched in 1977. If you say hello to it now, you wait two days for a reply." },
       { q: "Which sport made its Winter Olympics debut at Milano Cortina 2026?", a: "Ski mountaineering" },
       { q: "Which song was Spotify's most-streamed of 2026 worldwide?", a: "\u201cEnd of Beginning\u201d by Djo", note: "Djo is Joe Keery, who plays Steve in Stranger Things." },
       { q: "Which famous building finally reached its full height in February 2026, after more than a century of construction?", a: "The Sagrada Fam\u00edlia", note: "Work began in 1882. At 172.5 metres, it is the tallest church in the world." }

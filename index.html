@@ -33,6 +33,9 @@
   footer::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(70px, 13vh, 150px); pointer-events: none;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='150' viewBox='0 0 800 150'%3E%3Cg fill='%231b5140'%3E%3Cpath d='M90 18L112 65H102L122 100H108L130 135H50L72 100H58L78 65H68zM150 60L164 90H158L170 112H161L176 135H124L139 112H130L142 90H136zM270 40L288 78H280L296 106H285L302 135H238L255 106H244L260 78H252zM400 12L423 61H413L433 98H419L442 135H358L381 98H367L387 61H377zM455 66L468 94H462L474 114H466L478 135H432L444 114H436L448 94H442zM590 34L609 74H600L617 105H605L624 135H556L575 105H563L580 74H571zM650 72L662 97H656L667 116H660L671 135H629L640 116H633L644 97H638zM740 50L756 84H749L763 110H753L769 135H711L727 110H717L731 84H724z'/%3E%3C/g%3E%3Cpath fill='%23eef5f3' d='M0 120Q100 98 200 120T400 120T600 120T800 120V150H0z'/%3E%3C/svg%3E") repeat-x bottom / auto 100%; clip-path: inset(4px 0 0); }
   footer :focus-visible { outline-color: var(--santa); }
+  #cats img { position: absolute; z-index: 1; pointer-events: none; filter: drop-shadow(0 3px 5px rgb(0 0 0 / .45)); animation: pop .35s ease-out; }
+  @keyframes pop { from { scale: .8; } }
+  @media (prefers-reduced-motion: reduce) { #cats img { animation: none; } }
   #snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
   #lights { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 44px; pointer-events: none; }
   #lights i { position: absolute; inset: 0; background: repeat-x 0 0 / 320px 44px; }
@@ -87,7 +90,8 @@
     <button id="full" title="F">Full screen</button>
   </div>
 </footer>
-<script src="questions.js?v=9"></script>
+<div id="cats" aria-hidden="true"></div>
+<script src="questions.js?v=10"></script>
 <script>
 const $ = id => document.getElementById(id);
 const total = ROUNDS.reduce((n, r) => n + r.questions.length, 0);
@@ -99,13 +103,15 @@ const slides = [{ type: "cover" }];
 let number = 0;
 ROUNDS.forEach((round, r) => {
   const items = round.questions.map(item => ({ round, r, item, number: ++number, clip: item.clip && new Audio() }));
-  $("jump").add(new Option(`Round ${r + 1}: ${round.name}`, slides.length));
+  $("jump").add(new Option(`Round ${r + 1}`, slides.length));
   slides.push({ type: "round", round, r });
   items.forEach(i => slides.push({ type: "question", ...i }));
   $("jump").add(new Option(`Round ${r + 1} answers`, slides.length));
   slides.push({ type: "answers", round, r });
   items.forEach(i => slides.push({ type: "answer", ...i }));
 });
+$("jump").add(new Option("Bonus question", slides.length));
+slides.push({ type: "question", item: BONUS, bonus: true }, { type: "answer", item: BONUS, bonus: true });
 slides.push({ type: "end" });
 
 let at = 0, shown = false, tick = null;
@@ -195,11 +201,11 @@ function render() {
   $("next").disabled = at === slides.length - 1;
   $("next").textContent = at === 0 ? "Start quiz" : "Next";
   $("next").classList.toggle("main", !(isQ && s.clip));
-  $("where").textContent = hasQ ? `${s.round.name} \u2013 ${isA ? "Answer" : "Question"} ${s.number} of ${total}` : "";
-  $("jump").value = s.round ? slides.findIndex(x => x.r === s.r && x.type === (isA || s.type === "answers" ? "answers" : "round")) : "";
+  $("where").textContent = s.bonus ? `Bonus ${isA ? "answer" : "question"} \u2013 2 points` : hasQ ? `Round ${s.r + 1} \u2013 ${isA ? "Answer" : "Question"} ${s.number} of ${total}` : "";
+  $("jump").value = s.bonus ? slides.findIndex(x => x.bonus) : s.round ? slides.findIndex(x => x.r === s.r && x.type === (isA || s.type === "answers" ? "answers" : "round")) : "";
 
-  if (s.type === "cover") { $("title").textContent = "Christmas Pub Quiz"; $("sub").textContent = `${total} questions in ${ROUNDS.length} rounds. Grab a pen, pick a team name, put your phones away.`; }
-  if (s.type === "round") { $("title").textContent = s.round.name; $("sub").textContent = `Round ${s.r + 1}. ` + (s.round.intro || `${s.round.questions.length} questions, with the answers at the end of the round.`); }
+  if (s.type === "cover") { $("title").textContent = "Christmas Pub Quiz"; $("sub").textContent = `${total} questions in ${ROUNDS.length} rounds, plus a bonus. Grab a pen, pick a team name, put your phones away.`; }
+  if (s.type === "round") { $("title").textContent = `Round ${s.r + 1}`; $("sub").textContent = (s.round.intro || `${s.round.questions.length} questions, with the answers at the end of the round.`); }
   if (s.type === "answers") { $("title").textContent = "Pens down!"; $("sub").textContent = `Swap sheets with another team. Here come the answers to round ${s.r + 1}.`; }
   if (s.type === "end") { $("title").textContent = "That's it!"; $("sub").textContent = "Add up your scores and crown the winners. Merry Christmas! Music: Kevin MacLeod (incompetech.com), CC BY 3.0."; }
   if (hasQ) $("title").textContent = s.item.q;
@@ -222,6 +228,7 @@ function go(i, reveal = false) {
   for (const s of [slides[at], slides[at + 1]]) if (s && s.clip && !s.clip.src) { s.clip.preload = "auto"; s.clip.src = s.item.clip; }
   history.replaceState(null, "", "#" + at); // a refresh returns to the same slide
   render();
+  placeCats();
   if (slides[at].type === "question") startTimer();
   updateMusic();
 }
@@ -251,6 +258,50 @@ addEventListener("keydown", e => {
   const act = { ArrowRight: forward, PageDown: forward, ArrowLeft: back, PageUp: back, " ": space, p: playClip, t: toggleTimer, m: toggleMusic, f: toggleFull }[e.key.length === 1 ? e.key.toLowerCase() : e.key];
   if (act) { e.preventDefault(); act(); }
 });
+
+/* ---- Cat stickers: one or two per slide, only where there is no text ---- */
+const CATS = [["batman", 377, 440], ["sink", 243, 440], ["climber", 151, 440], ["chomp", 365, 440], ["lounger", 440, 393], ["judge", 387, 440], ["hunter", 440, 372], ["shadow", 220, 440], ["tongue", 424, 440], ["duo", 248, 440], ["grumpy", 281, 440], ["tower", 176, 440], ["yawn", 348, 440], ["curious", 324, 440], ["selfie", 187, 440], ["flop", 440, 347]];
+CATS.forEach(([name]) => { new Image().src = `cats/${name}.webp`; });
+let catsKey = "";
+function placeCats() {
+  const key = [at, innerWidth, innerHeight, $("stage").offsetHeight].join();
+  if (key === catsKey) return; // revealing an answer keeps the same cats
+  catsKey = key;
+  const taken = [];
+  for (const el of document.querySelectorAll("header span, #title, #sub, #answerText, #note, #link, #play, #track, #setup")) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    taken.push(...range.getClientRects(), el.matches("#play, #track, #setup") ? el.getBoundingClientRect() : { width: 0 });
+  }
+  const text = taken.filter(b => b.width);
+  const floor = document.querySelector("footer").getBoundingClientRect().top - innerHeight * 0.012;
+  const ceiling = document.querySelector("header").getBoundingClientRect().bottom;
+  const free = b => text.every(t => b.x > t.right + 14 || b.x + b.w < t.left - 14 || b.y > t.bottom + 10 || b.y + b.h < t.top - 10);
+  function spot([, w, h], fromRight) {
+    for (const size of [0.21, 0.17, 0.13, 0.1]) {
+      const scale = innerHeight * size / Math.max(h, w * 0.85), cw = w * scale, ch = h * scale, room = innerWidth * 0.94 - cw;
+      for (const y of [floor - ch, ceiling + 6])
+        for (let step = 0; step <= 20; step++) {
+          const part = step / 20, b = { x: innerWidth * 0.03 + room * (fromRight ? 1 - part : part), y, w: cw, h: ch };
+          if (y >= ceiling && free(b)) return b;
+        }
+    }
+  }
+  $("cats").replaceChildren();
+  const first = at * 5 % CATS.length, second = (first + 7 + Math.floor(at / CATS.length)) % CATS.length;
+  [first, second].forEach((c, i) => {
+    const b = spot(CATS[c], (at + i) % 2 === 0);
+    if (!b) return;
+    text.push({ left: b.x - innerWidth * 0.12, right: b.x + b.w + innerWidth * 0.12, top: b.y, bottom: b.y + b.h, width: b.w }); // keep the two apart
+    const img = new Image();
+    img.src = `cats/${CATS[c][0]}.webp`;
+    img.alt = "";
+    img.style.cssText = `left:${b.x + scrollX}px;top:${b.y + scrollY}px;width:${b.w}px;rotate:${(at * 7 + i * 5) % 9 - 4}deg`;
+    $("cats").append(img);
+  });
+}
+addEventListener("resize", placeCats);
+document.fonts.ready.then(() => { catsKey = ""; placeCats(); });
 
 /* ---- Falling snow, drawn behind the text ---- */
 const sky = $("snow"), pen = sky.getContext("2d");

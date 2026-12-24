@@ -3,7 +3,6 @@
 //   clip: optional audio file (the first 10 seconds are played), link: where to hear the full song.
 const ROUNDS = [
   {
-    name: "The Year 2026",
     questions: [
       { q: "Which is the top destination of 2026?", a: "France", note: "Based on forecasts: official 2026 totals aren't out yet. It had 102 million visitors in 2025." },
       { q: "Who topped Forbes' 2026 list of the world's highest-paid athletes?", a: "Cristiano Ronaldo", note: "About $300 million in twelve months." },
@@ -18,7 +17,6 @@ const ROUNDS = [
     ]
   },
   {
-    name: "Mixed Bag",
     questions: [
       { q: "Before it became a toy, what was Play-Doh sold as?", a: "Wallpaper cleaner", note: "It was made to lift coal soot off walls. It became a toy in the 1950s." },
       { q: "Which country has the most islands in the world?", a: "Sweden", note: "About 267,570, and most of them are uninhabited." },
@@ -33,7 +31,6 @@ const ROUNDS = [
     ]
   },
   {
-    name: "Mixed Bag: The Sequel",
     questions: [
       { q: "In which country was Hawaiian pizza invented?", a: "Canada", note: "Fun fact: the inventor was Greek! Sam Panopoulos moved to Canada and created it in 1962." },
       { q: "Which famous painter was questioned over the theft of the Mona Lisa in 1911?", a: "Pablo Picasso", note: "He was innocent, of that theft at least." },
@@ -48,7 +45,6 @@ const ROUNDS = [
     ]
   },
   {
-    name: "Name That Christmas Tune",
     intro: "5 Christmas pop songs, 10 seconds each. 1 point for the title and 1 for the artist.",
     questions: [
       { q: "Name the song and the artist.", a: "Underneath the Tree \u2013 Kelly Clarkson",
@@ -69,6 +65,9 @@ const ROUNDS = [
     ]
   }
 ];
+
+// The very last question, after round 4.
+const BONUS = { q: "How many tokens did I consume to make this quiz with Claude?", a: "About 19 million", note: "Counted when this version went live on GitHub. The closest guess gets the 2 points." };
 
 // Background music: instrumental recordings, played quietly in a loop.
 // By Kevin MacLeod (incompetech.com), licensed under CC BY 3.0, via Wikimedia Commons.

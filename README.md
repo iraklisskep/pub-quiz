@@ -1,6 +1,6 @@
 # Christmas Pub Quiz
 
-A big-screen pub quiz: 35 questions in 4 rounds, run by a quizmaster while teams write answers on paper.
+A big-screen pub quiz: 35 questions in 4 rounds plus a bonus question, run by a quizmaster while teams write answers on paper.
 All of a round's questions are shown first, then its answers one by one.
 
 - **Right / left arrow** (or a presentation clicker): next / back. On an answer slide, the first press reveals the answer.

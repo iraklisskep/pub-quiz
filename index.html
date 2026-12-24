@@ -112,7 +112,7 @@ ROUNDS.forEach((round, r) => {
 });
 $("jump").add(new Option("Bonus question", slides.length));
 slides.push({ type: "question", item: BONUS, bonus: true }, { type: "answer", item: BONUS, bonus: true });
-slides.push({ type: "end" });
+slides.push({ type: "end" }, { type: "thanks" });
 
 let at = 0, shown = false, tick = null;
 
@@ -191,7 +191,7 @@ function playClip() {
 /* ---- Slides ---- */
 function render() {
   const s = slides[at], isQ = s.type === "question", isA = s.type === "answer", hasQ = isQ || isA;
-  $("stage").className = s.type === "cover" || s.type === "end" ? "cover" : "";
+  $("stage").className = ["cover", "end", "thanks"].includes(s.type) ? "cover" : "";
   $("answer").hidden = !isA;
   $("player").hidden = !(hasQ && s.clip);
   $("timerBtn").hidden = !isQ;
@@ -208,6 +208,7 @@ function render() {
   if (s.type === "round") { $("title").textContent = `Round ${s.r + 1}`; $("sub").textContent = (s.round.intro || `${s.round.questions.length} questions, with the answers at the end of the round.`); }
   if (s.type === "answers") { $("title").textContent = "Pens down!"; $("sub").textContent = `Swap sheets with another team. Here come the answers to round ${s.r + 1}.`; }
   if (s.type === "end") { $("title").textContent = "That's it!"; $("sub").textContent = "Add up your scores and crown the winners. Merry Christmas! Music: Kevin MacLeod (incompetech.com), CC BY 3.0."; }
+  if (s.type === "thanks") { $("title").textContent = "Thank you, Monica and Tarek!"; $("sub").textContent = "For hosting us."; }
   if (hasQ) $("title").textContent = s.item.q;
   if (isA) {
     $("answer").classList.toggle("shown", shown);

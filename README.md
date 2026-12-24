@@ -1,10 +1,20 @@
 # Pub Quiz
 
-A big-screen pub quiz: 30 questions in 3 rounds, run by a quizmaster while teams write answers on paper.
+A big-screen pub quiz: 35 questions in 4 rounds, run by a quizmaster while teams write answers on paper.
+All of a round's questions are shown first, then its answers one by one.
 
-- **Right / left arrow** (or a presentation clicker): next / back
-- **Space**: reveal or hide the answer
+- **Right / left arrow** (or a presentation clicker): next / back. On an answer slide, the first press reveals the answer.
+- **Space**: play the song clip, reveal the answer, or go to the next slide
+- **P**: play the song clip again
 - **T**: start or stop the timer
+- **M**: Christmas music on or off
 - **F**: full screen
 
+The music and song clips are streamed, so the quiz needs an internet connection.
 To change the questions, edit `questions.js`.
+
+## Credits
+
+Background music by Kevin MacLeod (incompetech.com), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/):
+"Jingle Bells (Calm)", "Angels We Have Heard on High", "Deck the Halls A" and "Oh Holy Night", via Wikimedia Commons.
+Song previews are streamed from Apple Music.

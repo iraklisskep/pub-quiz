@@ -31,6 +31,14 @@
   button:disabled { opacity: .4; cursor: default; }
   button.main { background: var(--gold); color: var(--green); font-weight: 700; }
   button.main:hover:not(:disabled) { background: #ffcb57; }
+  #answer a { display: inline-block; margin-top: .6rem; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.6rem); }
+  #player { margin-top: clamp(1.2rem, 4vh, 3rem); }
+  #play { font-size: clamp(1.3rem, 2.4vw, 2.6rem); }
+  #track { margin-top: 1.4rem; height: 14px; border-radius: 7px; background: var(--panel); overflow: hidden; }
+  #fill { height: 100%; width: 0; background: var(--gold); }
+  #clipError { margin-top: 1rem; color: var(--red); font-size: clamp(1rem, 1.6vw, 1.7rem); }
+  .group { align-items: center; }
+  #volume { width: 7rem; min-height: 44px; accent-color: var(--gold); cursor: pointer; }
   :focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
   [hidden] { display: none !important; }
 </style>
@@ -40,7 +48,12 @@
 <main id="stage">
   <h1 id="title"></h1>
   <p class="sub" id="sub"></p>
-  <div id="answer" aria-live="polite"><strong id="answerText"></strong><p id="note"></p></div>
+  <div id="player" hidden>
+    <button id="play" class="main" title="P">Play 10 seconds</button>
+    <div id="track"><div id="fill"></div></div>
+    <p id="clipError" hidden>This clip won't play. Check the internet connection and try again.</p>
+  </div>
+  <div id="answer" aria-live="polite"><strong id="answerText"></strong><p id="note"></p><a id="link" target="_blank" rel="noopener">Hear the full song on Apple Music</a></div>
 </main>
 <footer>
   <div class="group">
@@ -52,6 +65,8 @@
     <button id="timerBtn" title="T">Start timer</button>
     <select id="secs" aria-label="Timer length"><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select>
     <select id="jump" aria-label="Jump to a round"><option value="" disabled>Jump to a round</option></select>
+    <button id="musicBtn" title="M">Music: on</button>
+    <input id="volume" type="range" min="0" max="100" value="25" aria-label="Music volume">
     <button id="full" title="F">Full screen</button>
   </div>
 </footer>
@@ -59,19 +74,26 @@
 <script>
 const $ = id => document.getElementById(id);
 const total = ROUNDS.reduce((n, r) => n + r.questions.length, 0);
+const CLIP_SECONDS = 10;
 
-// One flat list of slides: cover, then each round's title and questions, then the end.
+// One flat list of slides: cover, then for each round its title, all its
+// questions, an "answers" title and all its answers, then the end.
 const slides = [{ type: "cover" }];
 let number = 0;
 ROUNDS.forEach((round, r) => {
+  const items = round.questions.map(item => ({ round, r, item, number: ++number, clip: item.clip && new Audio() }));
   $("jump").add(new Option(`Round ${r + 1}: ${round.name}`, slides.length));
   slides.push({ type: "round", round, r });
-  round.questions.forEach(item => slides.push({ type: "question", round, r, item, number: ++number }));
+  items.forEach(i => slides.push({ type: "question", ...i }));
+  $("jump").add(new Option(`Round ${r + 1} answers`, slides.length));
+  slides.push({ type: "answers", round, r });
+  items.forEach(i => slides.push({ type: "answer", ...i }));
 });
 slides.push({ type: "end" });
 
 let at = 0, shown = false, tick = null;
 
+/* ---- Timer ---- */
 function stopTimer() {
   clearInterval(tick);
   tick = null;
@@ -93,56 +115,124 @@ function startTimer() {
   draw();
 }
 
+/* ---- Background music: silent during the song round ---- */
+const music = new Audio();
+music.preload = "none";
+let musicOn = true, song = 0, failed = 0;
+music.src = MUSIC[0];
+music.volume = $("volume").value / 100;
+function nextSong() { song = (song + 1) % MUSIC.length; music.src = MUSIC[song]; updateMusic(); }
+music.onended = nextSong;
+music.onplaying = () => { failed = 0; };
+music.onerror = () => { if (++failed < MUSIC.length) nextSong(); else $("musicBtn").textContent = "Music unavailable"; };
+const hasClips = s => !!s.round && s.round.questions.some(q => q.clip);
+function updateMusic() {
+  // The browser only allows sound after the first click or key press.
+  if (musicOn && at > 0 && !hasClips(slides[at])) music.play().catch(() => {});
+  else music.pause();
+}
+function toggleMusic() {
+  musicOn = !musicOn;
+  if (musicOn && failed) { failed = 0; music.load(); }
+  $("musicBtn").textContent = musicOn ? "Music: on" : "Music: off";
+  updateMusic();
+}
+
+/* ---- Song clips ---- */
+let clip = null, clipTick = null;
+function stopClip() {
+  clearInterval(clipTick);
+  if (clip) clip.pause();
+  clip = null;
+  $("fill").style.width = "0";
+  $("play").textContent = `Play ${CLIP_SECONDS} seconds`;
+}
+function playClip() {
+  const s = slides[at];
+  if (!s.clip) return;
+  if (clip) return stopClip();
+  const mine = clip = s.clip;
+  const fail = () => { if (clip === mine) { stopClip(); $("clipError").hidden = false; } };
+  if (mine.error || !mine.src) mine.src = s.item.clip;
+  mine.onerror = fail;
+  mine.currentTime = 0;
+  $("clipError").hidden = true;
+  $("play").textContent = "Stop";
+  mine.play().catch(fail);
+  clipTick = setInterval(() => {
+    $("fill").style.width = Math.min(100, mine.currentTime / CLIP_SECONDS * 100) + "%";
+    if (mine.currentTime >= CLIP_SECONDS || mine.ended) stopClip();
+  }, 50);
+}
+
+/* ---- Slides ---- */
 function render() {
-  const s = slides[at], isQ = s.type === "question";
-  $("stage").className = isQ || s.type === "round" ? "" : "cover";
-  $("answer").hidden = !isQ;
-  $("reveal").hidden = !isQ;
+  const s = slides[at], isQ = s.type === "question", isA = s.type === "answer", hasQ = isQ || isA;
+  $("stage").className = s.type === "cover" || s.type === "end" ? "cover" : "";
+  $("answer").hidden = !isA;
+  $("player").hidden = !(hasQ && s.clip);
+  $("reveal").hidden = !isA;
   $("timerBtn").hidden = $("secs").hidden = !isQ;
-  $("sub").hidden = isQ;
+  $("sub").hidden = hasQ;
   $("prev").disabled = at === 0;
   $("next").disabled = at === slides.length - 1;
   $("next").textContent = at === 0 ? "Start quiz" : "Next";
-  $("next").classList.toggle("main", !isQ);
-  $("where").textContent = isQ ? `${s.round.name} \u2013 Question ${s.number} of ${total}` : "";
-  if (s.round) $("jump").value = slides.findIndex(x => x.type === "round" && x.r === s.r);
-  else $("jump").value = "";
+  $("next").classList.toggle("main", !(isA && !shown) && !(isQ && s.clip));
+  $("reveal").classList.toggle("main", !shown);
+  $("where").textContent = hasQ ? `${s.round.name} \u2013 ${isA ? "Answer" : "Question"} ${s.number} of ${total}` : "";
+  $("jump").value = s.round ? slides.findIndex(x => x.r === s.r && x.type === (isA || s.type === "answers" ? "answers" : "round")) : "";
 
   if (s.type === "cover") { $("title").textContent = "Pub Quiz"; $("sub").textContent = `${total} questions in ${ROUNDS.length} rounds. Grab a pen, pick a team name, put your phones away.`; }
-  if (s.type === "round") { $("title").textContent = s.round.name; $("sub").textContent = `Round ${s.r + 1}, ${s.round.questions.length} questions`; }
-  if (s.type === "end") { $("title").textContent = "Pens down!"; $("sub").textContent = `Add up your scores out of ${total}.`; }
-  if (isQ) {
-    $("title").textContent = s.item.q;
+  if (s.type === "round") { $("title").textContent = s.round.name; $("sub").textContent = `Round ${s.r + 1}. ` + (s.round.intro || `${s.round.questions.length} questions, with the answers at the end of the round.`); }
+  if (s.type === "answers") { $("title").textContent = "Pens down!"; $("sub").textContent = `Swap sheets with another team. Here come the answers to round ${s.r + 1}.`; }
+  if (s.type === "end") { $("title").textContent = "That's it!"; $("sub").textContent = "Add up your scores and crown the winners. Merry Christmas! Music: Kevin MacLeod (incompetech.com), CC BY 3.0."; }
+  if (hasQ) $("title").textContent = s.item.q;
+  if (isA) {
     $("answer").classList.toggle("shown", shown);
     $("answerText").textContent = s.item.a;
     $("note").textContent = s.item.note || "";
+    $("link").hidden = !s.item.link;
+    if (s.item.link) $("link").href = s.item.link;
     $("reveal").textContent = shown ? "Hide answer" : "Reveal answer";
   }
 }
 
-function go(i) {
+function go(i, reveal = false) {
   at = Math.min(Math.max(i, 0), slides.length - 1);
-  shown = false;
+  shown = reveal && slides[at].type === "answer";
   stopTimer();
+  stopClip();
+  $("clipError").hidden = true;
+  // Load this clip and the next one early, so they start straight away.
+  for (const s of [slides[at], slides[at + 1]]) if (s && s.clip && !s.clip.src) { s.clip.preload = "auto"; s.clip.src = s.item.clip; }
   history.replaceState(null, "", "#" + at); // a refresh returns to the same slide
   render();
+  updateMusic();
 }
-const toggleAnswer = () => { if (slides[at].type === "question") { shown = !shown; if (shown) stopTimer(); render(); } };
+const toggleAnswer = () => { if (slides[at].type === "answer") { shown = !shown; render(); updateMusic(); } };
+// On an answer slide, the first press reveals the answer and the second moves on.
+const forward = () => slides[at].type === "answer" && !shown ? toggleAnswer() : go(at + 1);
+const back = () => go(at - 1, true);
+const space = () => slides[at].type === "question" && slides[at].clip ? playClip() : forward();
 const toggleTimer = () => { if (slides[at].type === "question") tick ? stopTimer() : startTimer(); };
 const toggleFull = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 
-$("prev").onclick = () => go(at - 1);
-$("next").onclick = () => go(at + 1);
+$("prev").onclick = back;
+$("next").onclick = forward;
 $("reveal").onclick = toggleAnswer;
+$("play").onclick = playClip;
 $("timerBtn").onclick = toggleTimer;
+$("musicBtn").onclick = toggleMusic;
+$("volume").oninput = e => { music.volume = e.target.value / 100; };
+$("volume").onchange = e => e.target.blur();
 $("full").onclick = toggleFull;
 $("full").hidden = !document.fullscreenEnabled;
 $("jump").onchange = e => { go(+e.target.value); e.target.blur(); };
 $("secs").onchange = e => e.target.blur();
 
 addEventListener("keydown", e => {
-  if (e.target.tagName === "SELECT" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-  const act = { ArrowRight: () => go(at + 1), PageDown: () => go(at + 1), ArrowLeft: () => go(at - 1), PageUp: () => go(at - 1), " ": () => slides[at].type === "question" ? toggleAnswer() : go(at + 1), t: toggleTimer, f: toggleFull }[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+  if (["SELECT", "INPUT"].includes(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const act = { ArrowRight: forward, PageDown: forward, ArrowLeft: back, PageUp: back, " ": space, p: playClip, t: toggleTimer, m: toggleMusic, f: toggleFull }[e.key.length === 1 ? e.key.toLowerCase() : e.key];
   if (act) { e.preventDefault(); act(); }
 });
 

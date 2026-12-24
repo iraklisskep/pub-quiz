@@ -32,14 +32,14 @@ const ROUNDS = [
       { q: "Which animal produces cube-shaped poo?", a: "The wombat" },
       { q: "Which animal, not a monkey or ape, has fingerprints almost identical to a human's?", a: "The koala", note: "They are hard to tell apart even under a microscope." },
       { q: "Which part of the human body has no blood vessels and gets its oxygen mostly from the air?", a: "The cornea", note: "The clear front of the eye. Accept \u201cthe eye\u201d if you are feeling kind." },
-      { q: "Which gas puts the whip in canned whipped cream, and is also used by dentists?", a: "Laughing gas", note: "Also known as nitrous oxide." }
+      { q: "Which gas is used in cans of whipped cream?", a: "Laughing gas", note: "Nitrous oxide, the same gas dentists use to relax you." }
     ]
   },
   {
     name: "History & Culture",
     questions: [
       { q: "What is Scotland's national animal?", a: "The unicorn" },
-      { q: "In 1932, the Australian army went to \u201cwar\u201d against which animal, and lost?", a: "The emu", note: "Soldiers with machine guns could not beat the birds." },
+      { q: "The Statue of Liberty wasn't always green. What colour was it originally?", a: "Copper brown", note: "Its copper skin turned green as it weathered. Accept brown or copper." },
       { q: "In 1667 the English kept New Netherland, including Manhattan. Which South American colony did the Dutch keep?", a: "Suriname", note: "Settled by the Treaty of Breda." },
       { q: "Which famous painter was questioned over the theft of the Mona Lisa in 1911?", a: "Pablo Picasso", note: "He was innocent, of that theft at least." },
       { q: "What did Nintendo make when it was founded in 1889?", a: "Playing cards" }
@@ -50,7 +50,7 @@ const ROUNDS = [
     questions: [
       { q: "Which fish is an ingredient in traditional Worcestershire sauce?", a: "Anchovies" },
       { q: "Saffron comes from which flower?", a: "The crocus" },
-      { q: "In which country was Hawaiian pizza invented?", a: "Canada", note: "Credited to Sam Panopoulos, a Greek-born restaurant owner, in 1962." }
+      { q: "In which country was Hawaiian pizza invented?", a: "Canada", note: "Fun fact: the inventor was Greek! Sam Panopoulos moved to Canada and created it in 1962." }
     ]
   },
   {
